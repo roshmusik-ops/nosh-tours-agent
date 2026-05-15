@@ -32,6 +32,32 @@ BRAND = {
         "Cruises (Singapore, Dubai, Lakshadweep)",
         "Fixed & individual departures with flights, visas, stays, meals & insurance",
     ],
+    # Optional. Replace with your real Calendly / booking link if available.
+    "booking_link": "",
+}
+
+# Autonomous agent settings (Level B: auto-send routine replies, draft complex ones).
+AGENT = {
+    # Hard daily caps so we never get Gmail-flagged.
+    "max_pitches_per_day": 40,           # initial cold emails
+    "max_auto_replies_per_day": 80,      # automated responses to inbound
+    "seconds_between_sends": 12,         # human-like cadence
+    # Inbound classifications that we auto-send. Anything else becomes a DRAFT for your review.
+    "auto_send_intents": [
+        "interested",
+        "wants_info",
+        "wants_price",
+        "not_interested",
+        "unsubscribe",
+        "out_of_office",
+    ],
+    # These intents always go to drafts so you can hand-craft the reply.
+    "always_draft_intents": [
+        "complex",
+        "complaint",
+        "angry",
+        "legal",
+    ],
 }
 
 # GIANT-TIER & PREMIUM B2B lead categories — large corporates, pharma majors,

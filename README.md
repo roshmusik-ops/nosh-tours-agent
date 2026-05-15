@@ -59,6 +59,39 @@ nosh-tours-agent/
     └── leads.csv        # output
 ```
 
+## Autonomous Agent (Level B)
+
+Run the full pipeline hands-free:
+
+```powershell
+python agent.py             # full daily run: pitch -> auto-approve -> send -> auto-reply
+python agent.py --dry-run   # safe test, classifies & shows actions but sends nothing
+python agent.py --replies-only   # only process inbox replies
+```
+
+What it does each run:
+
+1. **Generates premium pitches** for new leads (Gemini, capped at `2x max_pitches_per_day`).
+2. **Auto-approves** up to `max_pitches_per_day` (default 40) — skipping `do_not_contact.csv`.
+3. **Sends** approved emails via Gmail SMTP, 3-12 sec rate-limited.
+4. **Reads inbox** (last 7 days, unread only) and **classifies each reply**:
+   - `interested`, `wants_info`, `wants_price`, `not_interested`, `unsubscribe`, `out_of_office` → **auto-sent**
+   - `complex`, `complaint`, `angry`, `legal` → saved as **Gmail Draft** for you
+5. **Honours unsubscribes** automatically (added to `data/do_not_contact.csv`, never contacted again).
+6. **Logs every action** to `data/agent_log.csv`.
+
+Daily caps live in `config.py` under `AGENT` — tune `max_pitches_per_day`, `max_auto_replies_per_day`, etc.
+
+### Scheduled execution
+
+`@.github/workflows/agent-daily.yml` runs the agent every weekday at **09:00 IST** via GitHub Actions.
+Add these repo secrets in Settings → Secrets → Actions:
+- `GEMINI_API_KEY`
+- `GMAIL_USER`
+- `GMAIL_APP_PASSWORD`
+
+Trigger a manual run from the **Actions** tab → *Nosh Tours Agent (daily)* → *Run workflow*.
+
 ## Target audience
 **Premium customers only.** Categories include corporate offices, IT companies,
 5-star hotels, luxury resorts, destination wedding planners, premium jewellery
