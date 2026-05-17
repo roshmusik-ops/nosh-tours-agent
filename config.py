@@ -5,7 +5,7 @@ BRAND = {
     "founder": "Nosh Tours Team",
     "phone": "+91 95676 32255",  # WhatsApp
     "call_phone": "+91 94296 90949",
-    "email": "info@noshtours.com",
+    "email": "nosh.stays@gmail.com",
     "website": "https://www.noshtours.com",
     "tagline": "Creating journeys with savouries.",
     "positioning": "Official travel partner of Roshmusik Official",
